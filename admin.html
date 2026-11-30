@@ -5,82 +5,144 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Panel · Lewin Boutiquie</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--fondo:#faf6f1;--texto:#2a2623;--suave:#7a716a;--acento:#b8893b;--oscuro:#1f1b18;--borde:#eadfd2}
+  :root{--tinta:#15131a;--papel:#fbfbfa;--linea:#e7e5e1;--suave:#6d6a73;--azul:#3a3af4;--oferta:#e5384f;--ok:#1b8a4b}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5;padding:20px}
-  .caja{max-width:640px;margin:0 auto}
-  h1{font-size:1.5rem;margin-bottom:4px}
-  h2{font-size:1.15rem;margin-bottom:14px}
-  .sub{color:var(--suave);margin-bottom:20px;font-size:.92rem}
-  .card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(40,30,20,.08);margin-bottom:20px}
-  label{display:block;font-weight:600;font-size:.88rem;margin:12px 0 5px}
-  input,select{width:100%;padding:12px;border:1px solid var(--borde);border-radius:10px;font-size:1rem;background:#fff}
-  .btn{background:var(--oscuro);color:#fff;border:none;padding:13px 20px;border-radius:10px;
-    font-size:1rem;font-weight:600;cursor:pointer;margin-top:16px;width:100%}
+  body{font-family:'DM Sans',Arial,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.5;padding:20px 16px 60px}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+  h1,h2,.logo{font-family:'Bricolage Grotesque',Arial,sans-serif}
+  .caja{max-width:720px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+  .top h1{font-size:1.9rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .sub{color:var(--suave);font-size:.95rem;margin-bottom:22px}
+  .salir{border:1.5px solid var(--linea);background:#fff;padding:9px 16px;border-radius:999px;font-weight:600;font-size:.88rem}
+  .card{background:#fff;border:1.5px solid var(--linea);border-radius:22px;padding:22px;margin-bottom:20px}
+  .card h2{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+  .nota{color:var(--suave);font-size:.88rem;margin-bottom:10px}
+  label{display:block;font-weight:700;font-size:.85rem;margin:14px 0 6px}
+  input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{
+    width:100%;padding:13px 16px;border:1.5px solid var(--linea);border-radius:14px;font-size:1rem;background:#fff;font-family:inherit;color:var(--tinta)}
+  textarea{min-height:84px;resize:vertical}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .checks{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}
+  .checks label{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;font-size:.95rem}
+  .checks input{width:20px;height:20px;accent-color:var(--azul)}
+  .btn{display:block;width:100%;margin-top:18px;background:var(--azul);color:#fff;border:none;border-radius:14px;padding:15px;font-weight:700;font-size:1rem}
+  .btn.oscuro{background:var(--tinta)}
+  .btn.claro{background:#fff;color:var(--tinta);border:1.5px solid var(--linea)}
   .btn:disabled{opacity:.5;cursor:wait}
+  .fila-btn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .aviso{margin-top:12px;font-size:.92rem;min-height:1.3em}
-  .ok{color:#1e8a38}.mal{color:#c0392b}
-  .fila{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--borde)}
+  .ok{color:var(--ok)}.mal{color:var(--oferta)}
+  #vista{max-width:100%;max-height:170px;border-radius:14px;margin-top:10px;display:none}
+  .resumen{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .dato{flex:1;min-width:100px;background:#fff;border:1.5px solid var(--linea);border-radius:18px;padding:14px 16px}
+  .dato b{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:1.7rem;font-weight:800;display:block;line-height:1.1}
+  .dato small{color:var(--suave)}
+  .fila{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--linea)}
   .fila:last-child{border-bottom:none}
-  .fila img,.fila .sinfoto{width:56px;height:70px;object-fit:cover;border-radius:8px;background:#efe8df;
-    display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+  .fila img,.fila .sinfoto{width:62px;height:78px;object-fit:cover;border-radius:12px;background:#eee;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:1.6rem}
   .datos{flex:1;min-width:0}
-  .datos b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .datos b{display:block;font-size:1.02rem}
   .datos small{color:var(--suave)}
-  .acciones{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-  .acciones button{border:1px solid var(--borde);background:#fff;padding:6px 10px;border-radius:8px;
-    font-size:.8rem;cursor:pointer}
-  .oculto{opacity:.5}
-  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-  .salir{background:none;border:1px solid var(--borde);padding:8px 14px;border-radius:8px;cursor:pointer}
-  #vista{max-width:100%;max-height:160px;border-radius:10px;margin-top:10px;display:none}
+  .etq{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;margin:4px 4px 0 0;background:#f0eeea}
+  .etq.cb{background:var(--azul);color:#fff}
+  .etq.of{background:var(--oferta);color:#fff}
+  .acciones{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .acciones button{border:1.5px solid var(--linea);background:#fff;padding:6px 11px;border-radius:999px;font-size:.8rem;font-weight:600}
+  .oculto{opacity:.45}
+  s{color:var(--suave)}
 </style>
 </head>
 <body>
 <div class="caja">
 
-  <!-- ENTRAR -->
-  <section id="pantallaLogin" class="card" style="display:none">
-    <h1>Panel de Lewin Boutiquie 🔐</h1>
-    <p class="sub">Solo para los dueños.</p>
+  <section id="pantallaLogin" class="card" style="display:none;margin-top:40px">
+    <h1 style="font-size:1.9rem;font-weight:800;letter-spacing:-.03em">Panel de Lewin Boutiquie</h1>
+    <p class="sub" style="margin-bottom:6px">Solo para los dueños.</p>
     <label for="correo">Correo</label>
     <input type="email" id="correo" autocomplete="username">
     <label for="clave">Contraseña</label>
     <input type="password" id="clave" autocomplete="current-password">
-    <button class="btn" id="btnEntrar">Entrar</button>
+    <button class="btn oscuro" id="btnEntrar">Entrar</button>
     <p class="aviso" id="avisoLogin"></p>
   </section>
 
-  <!-- PANEL -->
   <section id="pantallaPanel" style="display:none">
     <div class="top">
-      <div><h1>Panel de Lewin Boutiquie</h1><p class="sub" style="margin:0">Agrega y administra tus prendas</p></div>
+      <h1>Panel de Lewin Boutiquie</h1>
       <button class="salir" id="btnSalir">Salir</button>
+    </div>
+    <p class="sub">Agrega prendas y combos, y controla tus descuentos.</p>
+
+    <div class="resumen" id="resumen"></div>
+
+    <div class="card">
+      <h2>🏷️ Descuentos rápidos</h2>
+      <p class="nota">Aplica un descuento a varias prendas a la vez. El precio original se guarda siempre, así que puedes quitarlo cuando quieras.</p>
+      <div class="dos">
+        <div>
+          <label for="objetivo">¿A qué se lo aplico?</label>
+          <select id="objetivo">
+            <option value="todas">Todas las prendas</option>
+            <option value="combos">Solo los combos</option>
+            <option>Mujer</option><option>Hombre</option><option>Niña</option><option>Niño</option><option>Accesorios</option>
+          </select>
+        </div>
+        <div>
+          <label for="pct">Descuento (%)</label>
+          <input type="number" id="pct" inputmode="numeric" min="1" max="90" placeholder="Ej: 15">
+        </div>
+      </div>
+      <div class="fila-btn">
+        <button class="btn" id="btnAplicar">Aplicar descuento</button>
+        <button class="btn claro" id="btnQuitar">Quitar descuentos</button>
+      </div>
+      <p class="aviso" id="avisoDesc"></p>
     </div>
 
     <div class="card">
-      <h2>➕ Agregar prenda</h2>
+      <h2 id="tituloForm">➕ Agregar prenda o combo</h2>
       <label for="nombre">Nombre</label>
-      <input id="nombre" placeholder="Ej: Vestido floral">
-      <label for="precio">Precio (solo números)</label>
-      <input id="precio" type="number" inputmode="numeric" placeholder="Ej: 75000">
+      <input type="text" id="nombre" placeholder="Ej: Vestido floral o Combo pareja">
+      <div class="dos">
+        <div>
+          <label for="precio">Precio</label>
+          <input type="number" id="precio" step="any" inputmode="decimal" placeholder="Ej: 75000 o 12.5">
+        </div>
+        <div>
+          <label for="precioAntes">Precio de antes (opcional)</label>
+          <input type="number" id="precioAntes" step="any" inputmode="decimal" placeholder="Para mostrarlo tachado">
+        </div>
+      </div>
       <label for="categoria">Categoría</label>
       <select id="categoria">
         <option>Mujer</option><option>Hombre</option><option>Niña</option>
         <option>Niño</option><option>Accesorios</option>
       </select>
       <label for="tallas">Tallas (sepáralas con comas)</label>
-      <input id="tallas" placeholder="Ej: S,M,L  ·  o  ·  4,6,8  ·  o  ·  Única">
+      <input type="text" id="tallas" placeholder="Ej: S,M,L  ·  4,6,8  ·  Única">
+      <div class="checks">
+        <label><input type="checkbox" id="esCombo"> Es un combo</label>
+        <label><input type="checkbox" id="nuevo"> Marcar como nuevo</label>
+      </div>
+      <div id="cajaDetalle" style="display:none">
+        <label for="detalle">¿Qué incluye el combo?</label>
+        <textarea id="detalle" placeholder="Ej: Vestido floral + Camisa clásica + Gorra"></textarea>
+      </div>
       <label for="archivo">Foto</label>
-      <input id="archivo" type="file" accept="image/*">
+      <input type="file" id="archivo" accept="image/*">
       <img id="vista" alt="Vista previa">
-      <button class="btn" id="btnGuardar">Guardar prenda</button>
+      <button class="btn" id="btnGuardar">Guardar</button>
+      <button class="btn claro" id="btnCancelar" style="display:none">Cancelar edición</button>
       <p class="aviso" id="avisoGuardar"></p>
     </div>
 
     <div class="card">
-      <h2>📦 Mis prendas</h2>
+      <h2>📦 Mis prendas y combos</h2>
       <div id="lista">Cargando...</div>
     </div>
   </section>
@@ -94,16 +156,14 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
 const EMOJIS = {"Niña":"👗","Niño":"👕","Mujer":"👚","Hombre":"👔","Accesorios":"👜"};
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => "$" + Number(n).toLocaleString("es-CO");
+const esOferta = p => p.precio_antes && Number(p.precio_antes) > Number(p.precio);
+const redondear = n => Math.round(n * 100) / 100;
+function aviso(id, texto, tipo){ const el = $(id); el.textContent = texto; el.className = "aviso " + (tipo || ""); }
 
-function esc(t){
-  return String(t == null ? "" : t).replace(/[&<>"']/g, c =>
-    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function aviso(id, texto, tipo){
-  const el = $(id);
-  el.textContent = texto;
-  el.className = "aviso " + (tipo || "");
-}
+let todos = [], editId = null, editFoto = null;
 
 /* ---------- ENTRAR / SALIR ---------- */
 async function revisarSesion(){
@@ -117,40 +177,30 @@ async function revisarSesion(){
     $("pantallaPanel").style.display = "none";
   }
 }
-
 $("btnEntrar").addEventListener("click", async () => {
   aviso("avisoLogin", "Entrando...", "");
-  const { error } = await db.auth.signInWithPassword({
-    email: $("correo").value.trim(), password: $("clave").value
-  });
+  const { error } = await db.auth.signInWithPassword({ email: $("correo").value.trim(), password: $("clave").value });
   if(error){ aviso("avisoLogin", "Correo o contraseña incorrectos.", "mal"); return; }
-  aviso("avisoLogin", "", "");
-  revisarSesion();
+  aviso("avisoLogin", "", ""); revisarSesion();
 });
+$("btnSalir").addEventListener("click", async () => { await db.auth.signOut(); revisarSesion(); });
 
-$("btnSalir").addEventListener("click", async () => {
-  await db.auth.signOut();
-  revisarSesion();
-});
+/* ---------- FORMULARIO ---------- */
+$("esCombo").addEventListener("change", () => { $("cajaDetalle").style.display = $("esCombo").checked ? "block" : "none"; });
 
-/* ---------- FOTO: se reduce para que cargue rápido ---------- */
 $("archivo").addEventListener("change", () => {
-  const f = $("archivo").files[0];
-  const v = $("vista");
+  const f = $("archivo").files[0], v = $("vista");
   if(!f){ v.style.display = "none"; return; }
-  v.src = URL.createObjectURL(f);
-  v.style.display = "block";
+  v.src = URL.createObjectURL(f); v.style.display = "block";
 });
 
 function reducirFoto(archivo){
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
-      const max = 1000;
-      const escala = Math.min(1, max / Math.max(img.width, img.height));
+      const escala = Math.min(1, 1000 / Math.max(img.width, img.height));
       const c = document.createElement("canvas");
-      c.width = Math.round(img.width * escala);
-      c.height = Math.round(img.height * escala);
+      c.width = Math.round(img.width * escala); c.height = Math.round(img.height * escala);
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
       c.toBlob(b => b ? resolve(b) : reject(new Error("No se pudo procesar la foto")), "image/jpeg", 0.82);
     };
@@ -159,35 +209,52 @@ function reducirFoto(archivo){
   });
 }
 
-/* ---------- GUARDAR PRENDA ---------- */
+function limpiarForm(){
+  editId = null; editFoto = null;
+  ["nombre","precio","precioAntes","tallas","detalle"].forEach(id => $(id).value = "");
+  $("categoria").selectedIndex = 0;
+  $("esCombo").checked = false; $("nuevo").checked = false;
+  $("cajaDetalle").style.display = "none";
+  $("archivo").value = ""; $("vista").style.display = "none";
+  $("tituloForm").textContent = "➕ Agregar prenda o combo";
+  $("btnGuardar").textContent = "Guardar";
+  $("btnCancelar").style.display = "none";
+}
+$("btnCancelar").addEventListener("click", () => { limpiarForm(); aviso("avisoGuardar", "", ""); });
+
 $("btnGuardar").addEventListener("click", async () => {
   const nombre = $("nombre").value.trim();
   const precio = Number($("precio").value);
-  const categoria = $("categoria").value;
-  const tallas = $("tallas").value.trim() || "Única";
+  const antesTxt = $("precioAntes").value.trim();
+  const precioAntes = antesTxt ? Number(antesTxt) : null;
+  const esCombo = $("esCombo").checked;
   const archivo = $("archivo").files[0];
 
-  if(!nombre){ aviso("avisoGuardar", "Escribe el nombre de la prenda.", "mal"); return; }
+  if(!nombre){ aviso("avisoGuardar", "Escribe el nombre.", "mal"); return; }
   if(!precio || precio <= 0){ aviso("avisoGuardar", "Escribe un precio válido.", "mal"); return; }
+  if(precioAntes !== null && precioAntes <= precio){ aviso("avisoGuardar", "El precio de antes debe ser mayor que el precio actual.", "mal"); return; }
 
-  $("btnGuardar").disabled = true;
-  aviso("avisoGuardar", "Guardando...", "");
+  const fila = {
+    nombre, precio, precio_antes: precioAntes, categoria: $("categoria").value,
+    tallas: $("tallas").value.trim() || "Única", es_combo: esCombo,
+    detalle: esCombo ? ($("detalle").value.trim() || null) : null, nuevo: $("nuevo").checked
+  };
 
+  $("btnGuardar").disabled = true; aviso("avisoGuardar", "Guardando...", "");
   try{
-    let urlFoto = null;
     if(archivo){
       const blob = await reducirFoto(archivo);
       const ruta = Date.now() + ".jpg";
-      const { error: errSubir } = await db.storage.from("fotos").upload(ruta, blob, { contentType: "image/jpeg" });
-      if(errSubir) throw errSubir;
-      urlFoto = db.storage.from("fotos").getPublicUrl(ruta).data.publicUrl;
+      const { error: e1 } = await db.storage.from("fotos").upload(ruta, blob, { contentType: "image/jpeg" });
+      if(e1) throw e1;
+      fila.foto = db.storage.from("fotos").getPublicUrl(ruta).data.publicUrl;
+      if(editFoto && editFoto.includes("/fotos/")){ await db.storage.from("fotos").remove([editFoto.split("/fotos/")[1]]); }
     }
-    const { error } = await db.from("productos").insert({ nombre, precio, categoria, tallas, foto: urlFoto });
-    if(error) throw error;
-
-    aviso("avisoGuardar", "¡Prenda guardada! ✅", "ok");
-    $("nombre").value = ""; $("precio").value = ""; $("tallas").value = "";
-    $("archivo").value = ""; $("vista").style.display = "none";
+    const r = editId ? await db.from("productos").update(fila).eq("id", editId) : await db.from("productos").insert(fila);
+    if(r.error) throw r.error;
+    const edito = !!editId;
+    limpiarForm();
+    aviso("avisoGuardar", edito ? "¡Cambios guardados! ✅" : "¡Guardado! ✅", "ok");
     cargarLista();
   } catch(e){
     console.error(e);
@@ -196,57 +263,106 @@ $("btnGuardar").addEventListener("click", async () => {
   $("btnGuardar").disabled = false;
 });
 
-/* ---------- LISTA Y ACCIONES ---------- */
-let todos = [];
+/* ---------- DESCUENTOS ---------- */
+function ponerDescuento(p, pct){
+  const base = esOferta(p) ? Number(p.precio_antes) : Number(p.precio);
+  if(pct <= 0) return db.from("productos").update({ precio: base, precio_antes: null }).eq("id", p.id);
+  return db.from("productos").update({ precio: redondear(base * (1 - pct / 100)), precio_antes: base }).eq("id", p.id);
+}
+function objetivo(){
+  const v = $("objetivo").value;
+  return todos.filter(p => v === "todas" ? true : v === "combos" ? p.es_combo : p.categoria === v);
+}
+async function aplicarEnLote(lista, pct, textoOk){
+  const res = await Promise.all(lista.map(p => ponerDescuento(p, pct)));
+  if(res.some(r => r.error)){ aviso("avisoDesc", "Algo salió mal. Revisa la lista e intenta de nuevo.", "mal"); }
+  else{ aviso("avisoDesc", textoOk, "ok"); }
+  cargarLista();
+}
+$("btnAplicar").addEventListener("click", async () => {
+  const pct = Number($("pct").value);
+  if(!pct || pct < 1 || pct > 90){ aviso("avisoDesc", "Escribe un porcentaje entre 1 y 90.", "mal"); return; }
+  const lista = objetivo();
+  if(!lista.length){ aviso("avisoDesc", "No hay prendas en esa selección.", "mal"); return; }
+  if(!confirm("¿Aplicar " + pct + "% de descuento a " + lista.length + " producto(s)?")) return;
+  aviso("avisoDesc", "Aplicando...", "");
+  aplicarEnLote(lista, pct, "¡Descuento aplicado a " + lista.length + " producto(s)! ✅");
+});
+$("btnQuitar").addEventListener("click", async () => {
+  const lista = objetivo().filter(esOferta);
+  if(!lista.length){ aviso("avisoDesc", "No hay descuentos para quitar en esa selección.", "mal"); return; }
+  if(!confirm("¿Quitar el descuento de " + lista.length + " producto(s)? Volverán a su precio original.")) return;
+  aviso("avisoDesc", "Quitando...", "");
+  aplicarEnLote(lista, 0, "Descuentos quitados ✅");
+});
 
+/* ---------- LISTA ---------- */
 async function cargarLista(){
   const { data, error } = await db.from("productos").select("*").order("creado", { ascending: false });
   if(error){ $("lista").textContent = "No se pudo cargar la lista."; return; }
   todos = data;
-  if(!data.length){ $("lista").textContent = "Aún no hay prendas. ¡Agrega la primera!"; return; }
-  $("lista").innerHTML = data.map(p => `
+  const act = data.filter(p => p.activo);
+  $("resumen").innerHTML =
+    `<div class="dato"><b>${data.length}</b><small>en total</small></div>` +
+    `<div class="dato"><b>${data.filter(p => p.es_combo).length}</b><small>combos</small></div>` +
+    `<div class="dato"><b>${data.filter(esOferta).length}</b><small>con descuento</small></div>` +
+    `<div class="dato"><b>${data.length - act.length}</b><small>ocultas</small></div>`;
+  if(!data.length){ $("lista").textContent = "Aún no hay nada. ¡Agrega el primero!"; return; }
+  $("lista").innerHTML = data.map(p => {
+    const pct = esOferta(p) ? Math.round((1 - p.precio / p.precio_antes) * 100) : 0;
+    return `
     <div class="fila ${p.activo ? "" : "oculto"}">
-      ${p.foto ? `<img src="${esc(p.foto)}" alt="">` : `<div class="sinfoto">${EMOJIS[p.categoria] || "🛍️"}</div>`}
+      ${p.foto ? `<img src="${esc(p.foto)}" alt="">` : `<div class="sinfoto">${p.es_combo ? "🎁" : (EMOJIS[p.categoria] || "🛍️")}</div>`}
       <div class="datos">
         <b>${esc(p.nombre)}</b>
-        <small>${esc(p.categoria)} · $${Number(p.precio).toLocaleString("es-CO")} · ${esc(p.tallas)}</small>
+        <small>${esc(p.categoria)} · ${fmt(p.precio)} ${esOferta(p) ? `<s>${fmt(p.precio_antes)}</s>` : ""} · ${esc(p.tallas)}</small>
+        <div>${p.es_combo ? `<span class="etq cb">Combo</span>` : ""}${pct ? `<span class="etq of">-${pct}%</span>` : ""}${p.nuevo ? `<span class="etq">Nuevo</span>` : ""}${p.activo ? "" : `<span class="etq">Oculta</span>`}</div>
         <div class="acciones">
           <button data-acc="editar" data-id="${p.id}">✏️ Editar</button>
+          <button data-acc="desc" data-id="${p.id}">🏷️ Descuento</button>
           <button data-acc="visible" data-id="${p.id}">${p.activo ? "🙈 Ocultar" : "👁️ Mostrar"}</button>
           <button data-acc="borrar" data-id="${p.id}">🗑️ Borrar</button>
         </div>
       </div>
-    </div>`).join("");
+    </div>`;
+  }).join("");
 }
 
 $("lista").addEventListener("click", async e => {
-  const b = e.target.closest("button");
-  if(!b) return;
-  const p = todos.find(x => String(x.id) === b.dataset.id);
-  if(!p) return;
+  const b = e.target.closest("button"); if(!b) return;
+  const p = todos.find(x => String(x.id) === b.dataset.id); if(!p) return;
 
   if(b.dataset.acc === "visible"){
     await db.from("productos").update({ activo: !p.activo }).eq("id", p.id);
     cargarLista();
   }
-  if(b.dataset.acc === "editar"){
-    const nombre = prompt("Nombre de la prenda:", p.nombre);
-    if(nombre === null) return;
-    const precio = prompt("Precio (solo números):", p.precio);
-    if(precio === null) return;
-    const tallas = prompt("Tallas (separadas por comas):", p.tallas);
-    if(tallas === null) return;
-    const n = Number(precio);
-    if(!nombre.trim() || !n || n <= 0){ alert("Revisa el nombre y el precio."); return; }
-    await db.from("productos").update({ nombre: nombre.trim(), precio: n, tallas: tallas.trim() || "Única" }).eq("id", p.id);
+  if(b.dataset.acc === "desc"){
+    const t = prompt("¿Qué porcentaje de descuento le aplico a \"" + p.nombre + "\"?\n(Escribe 0 para quitar el descuento)", esOferta(p) ? Math.round((1 - p.precio / p.precio_antes) * 100) : "10");
+    if(t === null) return;
+    const pct = Number(t);
+    if(isNaN(pct) || pct < 0 || pct > 90){ alert("Escribe un número entre 0 y 90."); return; }
+    const r = await ponerDescuento(p, pct);
+    if(r.error){ alert("No se pudo guardar el descuento."); return; }
     cargarLista();
+  }
+  if(b.dataset.acc === "editar"){
+    editId = p.id; editFoto = p.foto || null;
+    $("nombre").value = p.nombre; $("precio").value = p.precio;
+    $("precioAntes").value = esOferta(p) ? p.precio_antes : "";
+    $("categoria").value = p.categoria; $("tallas").value = p.tallas || "";
+    $("esCombo").checked = !!p.es_combo; $("nuevo").checked = !!p.nuevo;
+    $("detalle").value = p.detalle || "";
+    $("cajaDetalle").style.display = p.es_combo ? "block" : "none";
+    $("archivo").value = ""; $("vista").style.display = "none";
+    $("tituloForm").textContent = "✏️ Editando: " + p.nombre;
+    $("btnGuardar").textContent = "Guardar cambios";
+    $("btnCancelar").style.display = "block";
+    aviso("avisoGuardar", "Si no eliges una foto nueva, se queda la actual.", "");
+    $("tituloForm").scrollIntoView({ behavior: "smooth" });
   }
   if(b.dataset.acc === "borrar"){
     if(!confirm("¿Seguro que quieres borrar \"" + p.nombre + "\"? No se puede deshacer.")) return;
-    if(p.foto && p.foto.includes("/fotos/")){
-      const ruta = p.foto.split("/fotos/")[1];
-      await db.storage.from("fotos").remove([ruta]);
-    }
+    if(p.foto && p.foto.includes("/fotos/")){ await db.storage.from("fotos").remove([p.foto.split("/fotos/")[1]]); }
     await db.from("productos").delete().eq("id", p.id);
     cargarLista();
   }
