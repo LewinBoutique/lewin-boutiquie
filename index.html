@@ -15,14 +15,12 @@
   .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
   h1,h2,h3,.logo{font-family:'Bricolage Grotesque',Arial,sans-serif}
 
-  /* BARRA SUPERIOR */
   .top{position:sticky;top:0;z-index:20;background:rgba(251,251,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
   .top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
   .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
   .btn-carrito{background:var(--tinta);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:700;font-size:.92rem}
   .btn-carrito span{background:var(--azul);border-radius:999px;padding:1px 9px;margin-left:6px}
 
-  /* PORTADA */
   .hero{padding:56px 0 28px}
   .hero h1{font-weight:800;font-size:clamp(2.5rem,8vw,5.2rem);line-height:1;letter-spacing:-.035em;max-width:11ch}
   .hero p{color:var(--suave);font-size:1.1rem;margin:18px 0 30px;max-width:44ch}
@@ -32,8 +30,8 @@
   .tile:hover{transform:translateY(-4px)}
   .tile b{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-.02em}
   .tile small{font-size:.85rem;font-weight:500;opacity:.75}
+  .tile.combo{grid-column:1/-1;min-height:110px;background:var(--azul);color:#fff}
 
-  /* BUSCADOR Y FILTROS */
   .barra{padding:40px 0 10px}
   .barra h2{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
   .barra input{width:100%;padding:14px 20px;border:1.5px solid var(--linea);border-radius:999px;font-size:1rem;background:#fff;margin-bottom:14px;font-family:inherit}
@@ -41,15 +39,15 @@
   .chip{border:1.5px solid var(--linea);background:#fff;padding:9px 18px;border-radius:999px;font-weight:500;font-size:.92rem}
   .chip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
 
-  /* PRODUCTOS */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;padding:20px 0 70px}
   .card{background:none;border:none;text-align:left;display:block;color:inherit}
   .foto{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#eee}
   .foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
   .card:hover .foto img{transform:scale(1.04)}
-  .insig{position:absolute;left:10px;top:10px;display:flex;gap:6px}
+  .insig{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
   .ins{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff}
   .ins.of{background:var(--oferta);color:#fff}
+  .ins.cb{background:var(--azul);color:#fff}
   .datos{padding:12px 4px 0}
   .datos h3{font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
   .cat{color:var(--suave);font-size:.85rem}
@@ -58,7 +56,6 @@
   .pr s{color:var(--suave);font-size:.9rem}
   .mensaje{grid-column:1/-1;text-align:center;color:var(--suave);padding:40px 0}
 
-  /* QUIENES SOMOS */
   .nosotros{background:var(--tinta);color:#fff;padding:64px 0}
   .nosotros .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
   .nosotros h2{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:14px}
@@ -74,7 +71,6 @@
   .flotante{position:fixed;right:16px;bottom:16px;background:#25d366;color:#0b2e17;text-decoration:none;
     font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:10}
 
-  /* VENTANA DE PRENDA */
   dialog{border:none;color:var(--tinta)}
   dialog::backdrop{background:rgba(20,18,26,.55)}
   #modal{width:min(880px,94vw);border-radius:26px;padding:0;overflow:hidden;margin:auto;max-height:92vh}
@@ -83,6 +79,7 @@
   .minfo{padding:30px 26px;position:relative;overflow:auto}
   .minfo h2{font-size:1.9rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:4px 0 8px;padding-right:30px}
   .pr.grande b{font-size:1.4rem}
+  .incluye{white-space:pre-line;color:var(--suave);font-size:.95rem}
   .lbl{font-weight:700;font-size:.85rem;margin:20px 0 8px}
   .tallas{display:flex;gap:8px;flex-wrap:wrap}
   .talla{min-width:46px;padding:9px 14px;border:1.5px solid var(--linea);background:#fff;border-radius:12px;font-weight:600}
@@ -93,7 +90,6 @@
   .principal{display:block;width:100%;margin-top:24px;background:var(--azul);color:#fff;border:none;border-radius:14px;padding:15px;font-weight:700;font-size:1rem}
   .cerrar{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:none;background:#f0eeea;font-size:1rem}
 
-  /* CARRITO */
   #carrito{width:min(420px,100vw);height:100dvh;max-height:100dvh;margin:0 0 0 auto;border-radius:26px 0 0 26px;padding:0}
   #cartCont{display:flex;flex-direction:column;height:100%}
   .chead{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 14px}
@@ -110,6 +106,7 @@
   @media (max-width:760px){
     .tiles{grid-template-columns:repeat(2,1fr)}
     .tile{min-height:130px}
+    .tile.combo{min-height:96px}
     .nosotros .wrap{grid-template-columns:1fr}
     #modalCont{grid-template-columns:1fr}
     .mfoto img{min-height:0;max-height:300px}
@@ -163,9 +160,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* ============ ZONA PARA EDITAR ============ */
-const WHATSAPP = "573001234567";   // <-- CAMBIA por tu número (código país + número, sin + ni espacios)
+const WHATSAPP = "584126378659";
 const MONEDA = "$";
-const INSTAGRAM = "";              // Ejemplo: "https://instagram.com/lewinboutiquie" (déjalo vacío si aún no lo tienes)
+const INSTAGRAM = "";              // Ejemplo: "https://instagram.com/lewinboutiquie" (vacío si aún no lo tienes)
 const UBICACION = "Envíos y entregas: escríbenos para coordinar.";
 
 /* ============ CONEXIÓN A SUPABASE (ya está lista) ============ */
@@ -184,26 +181,24 @@ const fmt = n => MONEDA + Number(n).toLocaleString("es-CO");
 const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c =>
   ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* ---------- Carrito (se recuerda en el navegador del cliente) ---------- */
 let carrito = [];
 try{ carrito = JSON.parse(localStorage.getItem("lewin_carrito") || "[]"); }catch(e){ carrito = []; }
 function guardarCarrito(){ try{ localStorage.setItem("lewin_carrito", JSON.stringify(carrito)); }catch(e){} }
 function contador(){ $("cnt").textContent = carrito.reduce((s,i) => s + i.cant, 0); }
 
-/* ---------- Utilidades de producto ---------- */
-function dibujo(cat){
+function dibujo(p){
   const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><rect width='400' height='500' fill='" +
-    (COLORES[cat] || "#eee6da") + "'/><text x='50%' y='52%' font-size='130' text-anchor='middle' dominant-baseline='middle'>" +
-    (EMOJIS[cat] || "🛍️") + "</text></svg>";
+    (p.es_combo ? "#c9ccff" : (COLORES[p.categoria] || "#eee6da")) + "'/><text x='50%' y='52%' font-size='130' text-anchor='middle' dominant-baseline='middle'>" +
+    (p.es_combo ? "🎁" : (EMOJIS[p.categoria] || "🛍️")) + "</text></svg>";
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
-const imagen = p => p.foto ? p.foto : dibujo(p.categoria);
+const imagen = p => p.foto ? p.foto : dibujo(p);
 const esOferta = p => p.precio_antes && Number(p.precio_antes) > Number(p.precio);
 const descuento = p => Math.round((1 - p.precio / p.precio_antes) * 100);
 const listaTallas = p => (p.tallas || "Única").split(",").map(t => t.trim()).filter(Boolean);
 const precioHtml = p => `<b>${fmt(p.precio)}</b>${esOferta(p) ? `<s>${fmt(p.precio_antes)}</s>` : ""}`;
+const hayCombos = () => productos.some(p => p.es_combo);
 
-/* ---------- Categorías, filtros y lista ---------- */
 function categorias(){
   const hay = [...new Set(productos.map(p => p.categoria))];
   return ORDEN.filter(c => hay.includes(c)).concat(hay.filter(c => !ORDEN.includes(c)));
@@ -212,29 +207,38 @@ function categorias(){
 function pintarTiles(){
   const base = ["Niña","Niño","Mujer","Hombre"];
   const extra = categorias().filter(c => !base.includes(c));
-  $("tiles").innerHTML = base.concat(extra).map(c => {
+  let html = base.concat(extra).map(c => {
     const n = productos.filter(p => p.categoria === c).length;
     return `<button class="tile" data-cat="${esc(c)}" style="background:${COLORES[c] || "#eee6da"}">
       <b>${esc(c)}</b><small>${n} ${n === 1 ? "prenda" : "prendas"}</small></button>`;
   }).join("");
+  if(hayCombos()){
+    const n = productos.filter(p => p.es_combo).length;
+    html += `<button class="tile combo" data-cat="Combos"><b>Combos 🎁</b><small>${n} ${n === 1 ? "combo" : "combos"} con precio especial</small></button>`;
+  }
+  $("tiles").innerHTML = html;
 }
 
 function crearFiltros(){
-  $("filtros").innerHTML = ["Todos"].concat(categorias()).map(c =>
+  const cats = ["Todos"].concat(categorias());
+  if(hayCombos()) cats.push("Combos");
+  $("filtros").innerHTML = cats.map(c =>
     `<button class="chip ${c === filtro ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 }
 
 function tarjeta(p){
   return `<button class="card" data-id="${p.id}">
     <div class="foto"><img src="${esc(imagen(p))}" alt="${esc(p.nombre)}" loading="lazy">
-      <div class="insig">${esOferta(p) ? `<span class="ins of">-${descuento(p)}%</span>` : ""}${p.nuevo ? `<span class="ins">Nuevo</span>` : ""}</div>
+      <div class="insig">${p.es_combo ? `<span class="ins cb">Combo</span>` : ""}${esOferta(p) ? `<span class="ins of">-${descuento(p)}%</span>` : ""}${p.nuevo ? `<span class="ins">Nuevo</span>` : ""}</div>
     </div>
-    <div class="datos"><h3>${esc(p.nombre)}</h3><p class="cat">${esc(p.categoria)}</p><p class="pr">${precioHtml(p)}</p></div>
+    <div class="datos"><h3>${esc(p.nombre)}</h3><p class="cat">${p.es_combo ? "Combo · " : ""}${esc(p.categoria)}</p><p class="pr">${precioHtml(p)}</p></div>
   </button>`;
 }
 
 function mostrar(){
-  const lista = productos.filter(p => (filtro === "Todos" || p.categoria === filtro) && p.nombre.toLowerCase().includes(busqueda));
+  const lista = productos.filter(p =>
+    (filtro === "Todos" || (filtro === "Combos" ? p.es_combo : p.categoria === filtro)) &&
+    p.nombre.toLowerCase().includes(busqueda));
   $("grid").innerHTML = lista.length ? lista.map(tarjeta).join("") : `<p class="mensaje">No encontramos prendas con esa búsqueda.</p>`;
 }
 
@@ -246,16 +250,16 @@ $("tiles").addEventListener("click", e => { const b = e.target.closest("button")
 $("filtros").addEventListener("click", e => { const b = e.target.closest("button"); if(b){ filtro = b.dataset.cat; crearFiltros(); mostrar(); } });
 $("buscador").addEventListener("input", e => { busqueda = e.target.value.trim().toLowerCase(); mostrar(); });
 
-/* ---------- Ventana de prenda ---------- */
 function pintarModal(){
   const p = sel.p;
   $("modalCont").innerHTML = `
     <div class="mfoto"><img src="${esc(imagen(p))}" alt="${esc(p.nombre)}"></div>
     <div class="minfo">
       <button class="cerrar" data-x="cerrar" aria-label="Cerrar">✕</button>
-      <p class="cat">${esc(p.categoria)}</p>
+      <p class="cat">${p.es_combo ? "Combo · " : ""}${esc(p.categoria)}</p>
       <h2>${esc(p.nombre)}</h2>
       <p class="pr grande">${precioHtml(p)}</p>
+      ${p.es_combo && p.detalle ? `<p class="lbl">Incluye</p><p class="incluye">${esc(p.detalle)}</p>` : ""}
       <p class="lbl">Talla</p>
       <div class="tallas">${listaTallas(p).map(t => `<button class="talla ${t === sel.talla ? "on" : ""}" data-talla="${esc(t)}">${esc(t)}</button>`).join("")}</div>
       <p class="lbl">Cantidad</p>
@@ -278,13 +282,12 @@ $("modalCont").addEventListener("click", e => {
   else if(b.dataset.x === "cerrar"){ $("modal").close(); }
   else if(b.dataset.x === "agregar"){
     const ya = carrito.find(i => String(i.id) === String(sel.p.id) && i.talla === sel.talla);
-    if(ya){ ya.cant += sel.cant; }
-    else{ carrito.push({ id: sel.p.id, nombre: sel.p.nombre, categoria: sel.p.categoria, precio: Number(sel.p.precio), talla: sel.talla, cant: sel.cant }); }
+    if(ya){ ya.cant += sel.cant; ya.precio = Number(sel.p.precio); }
+    else{ carrito.push({ id: sel.p.id, nombre: sel.p.nombre, categoria: sel.p.categoria, combo: !!sel.p.es_combo, precio: Number(sel.p.precio), talla: sel.talla, cant: sel.cant }); }
     guardarCarrito(); contador(); $("modal").close(); abrirCarrito();
   }
 });
 
-/* ---------- Carrito ---------- */
 function pintarCarrito(){
   const total = carrito.reduce((s,i) => s + i.precio * i.cant, 0);
   $("cartCont").innerHTML = `
@@ -292,7 +295,7 @@ function pintarCarrito(){
     ${carrito.length ? `
       <div class="clista">${carrito.map((i,k) => `
         <div class="citem">
-          <div><b>${esc(i.nombre)}</b><small>Talla ${esc(i.talla)} · ${fmt(i.precio)}</small></div>
+          <div><b>${esc(i.nombre)}</b><small>${i.combo ? "Combo · " : ""}Talla ${esc(i.talla)} · ${fmt(i.precio)}</small></div>
           <div class="cant"><button data-c="menos" data-k="${k}" aria-label="Menos">−</button><span>${i.cant}</span><button data-c="mas" data-k="${k}" aria-label="Más">+</button></div>
         </div>`).join("")}</div>
       <div class="cpie">
@@ -313,7 +316,7 @@ $("cartCont").addEventListener("click", e => {
   if(b.dataset.c === "vaciar") carrito = [];
   if(b.dataset.c === "enviar"){
     const total = carrito.reduce((s,i) => s + i.precio * i.cant, 0);
-    const lineas = carrito.map(i => `• ${i.cant} x ${i.nombre} (${i.categoria}), talla ${i.talla} — ${fmt(i.precio * i.cant)}`).join("\n");
+    const lineas = carrito.map(i => `• ${i.cant} x ${i.nombre} (${i.combo ? "Combo" : i.categoria}), talla ${i.talla} — ${fmt(i.precio * i.cant)}`).join("\n");
     const msg = `Hola Lewin Boutiquie 👋, quiero hacer este pedido:\n\n${lineas}\n\nTotal: ${fmt(total)}`;
     window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
     return;
@@ -321,17 +324,14 @@ $("cartCont").addEventListener("click", e => {
   guardarCarrito(); contador(); pintarCarrito();
 });
 
-/* Cerrar al tocar fuera de la ventana */
 ["modal","carrito"].forEach(id => $(id).addEventListener("click", e => { if(e.target === $(id)) $(id).close(); }));
 
-/* ---------- Contacto ---------- */
 const mensajeHola = encodeURIComponent("Hola Lewin Boutiquie 👋, quisiera más información.");
 $("btnWs").href = "https://wa.me/" + WHATSAPP + "?text=" + mensajeHola;
 $("flotante").href = "https://wa.me/" + WHATSAPP + "?text=" + mensajeHola;
 if(INSTAGRAM){ $("btnIg").href = INSTAGRAM; $("btnIg").style.display = "block"; }
 $("ubicacion").textContent = UBICACION;
 
-/* ---------- Cargar productos ---------- */
 async function cargar(){
   const { data, error } = await db.from("productos").select("*").eq("activo", true).order("creado", { ascending: false });
   if(error){
