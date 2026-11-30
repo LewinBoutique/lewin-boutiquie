@@ -4,79 +4,169 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lewin Boutiquie · Ropa para toda la familia</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --fondo:#faf6f1; --tarjeta:#ffffff; --texto:#2a2623; --suave:#7a716a;
-    --acento:#b8893b; --oscuro:#1f1b18; --borde:#eadfd2;
-  }
+  :root{--tinta:#15131a;--papel:#fbfbfa;--linea:#e7e5e1;--suave:#6d6a73;--azul:#3a3af4;--oferta:#e5384f}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Inter',Arial,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5}
+  body{font-family:'DM Sans',Arial,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.5}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.logo{font-family:'Bricolage Grotesque',Arial,sans-serif}
 
-  .portada{background:var(--oscuro);color:#fff;text-align:center;padding:72px 20px 64px}
-  .portada small{letter-spacing:.3em;text-transform:uppercase;color:var(--acento);font-size:.75rem}
-  .portada h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2.2rem,7vw,4rem);margin:12px 0}
-  .portada p{color:#d8cfc6;max-width:480px;margin:0 auto 26px}
-  .btn-ver{display:inline-block;background:var(--acento);color:#fff;text-decoration:none;
-    padding:13px 28px;border-radius:999px;font-weight:600}
+  /* BARRA SUPERIOR */
+  .top{position:sticky;top:0;z-index:20;background:rgba(251,251,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+  .btn-carrito{background:var(--tinta);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:700;font-size:.92rem}
+  .btn-carrito span{background:var(--azul);border-radius:999px;padding:1px 9px;margin-left:6px}
 
-  .barra{max-width:1100px;margin:32px auto 8px;padding:0 20px}
-  .barra input{width:100%;padding:13px 18px;border:1px solid var(--borde);border-radius:999px;
-    font-size:1rem;background:#fff;margin-bottom:14px}
+  /* PORTADA */
+  .hero{padding:56px 0 28px}
+  .hero h1{font-weight:800;font-size:clamp(2.5rem,8vw,5.2rem);line-height:1;letter-spacing:-.035em;max-width:11ch}
+  .hero p{color:var(--suave);font-size:1.1rem;margin:18px 0 30px;max-width:44ch}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .tile{border:none;border-radius:24px;min-height:170px;padding:20px;text-align:left;display:flex;
+    flex-direction:column;justify-content:flex-end;color:var(--tinta);transition:transform .2s}
+  .tile:hover{transform:translateY(-4px)}
+  .tile b{font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:1.8rem;font-weight:800;letter-spacing:-.02em}
+  .tile small{font-size:.85rem;font-weight:500;opacity:.75}
+
+  /* BUSCADOR Y FILTROS */
+  .barra{padding:40px 0 10px}
+  .barra h2{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+  .barra input{width:100%;padding:14px 20px;border:1.5px solid var(--linea);border-radius:999px;font-size:1rem;background:#fff;margin-bottom:14px;font-family:inherit}
   .filtros{display:flex;gap:8px;flex-wrap:wrap}
-  .filtros button{border:1px solid var(--borde);background:#fff;color:var(--texto);
-    padding:9px 18px;border-radius:999px;cursor:pointer;font-size:.92rem;font-weight:500}
-  .filtros button.activo{background:var(--oscuro);color:#fff;border-color:var(--oscuro)}
+  .chip{border:1.5px solid var(--linea);background:#fff;padding:9px 18px;border-radius:999px;font-weight:500;font-size:.92rem}
+  .chip.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
 
-  .grid{max-width:1100px;margin:20px auto 80px;padding:0 20px;
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-  .tarjeta{background:var(--tarjeta);border-radius:16px;overflow:hidden;
-    box-shadow:0 2px 14px rgba(40,30,20,.07);display:flex;flex-direction:column}
-  .tarjeta img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#efe8df}
-  .info{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .etiqueta{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acento);font-weight:600}
-  .info h3{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem}
-  .precio{font-weight:600;font-size:1.05rem}
-  .info select{padding:9px;border:1px solid var(--borde);border-radius:10px;font-size:.92rem;background:#fff}
-  .pedir{margin-top:auto;background:#25a244;color:#fff;border:none;padding:12px;
-    border-radius:10px;font-weight:600;font-size:.95rem;cursor:pointer}
-  .pedir:hover{background:#1e8a38}
+  /* PRODUCTOS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;padding:20px 0 70px}
+  .card{background:none;border:none;text-align:left;display:block;color:inherit}
+  .foto{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#eee}
+  .foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+  .card:hover .foto img{transform:scale(1.04)}
+  .insig{position:absolute;left:10px;top:10px;display:flex;gap:6px}
+  .ins{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff}
+  .ins.of{background:var(--oferta);color:#fff}
+  .datos{padding:12px 4px 0}
+  .datos h3{font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+  .cat{color:var(--suave);font-size:.85rem}
+  .pr{display:flex;gap:8px;align-items:baseline;margin-top:2px}
+  .pr b{font-size:1.05rem}
+  .pr s{color:var(--suave);font-size:.9rem}
   .mensaje{grid-column:1/-1;text-align:center;color:var(--suave);padding:40px 0}
 
-  footer{background:var(--oscuro);color:#d8cfc6;text-align:center;padding:30px 20px;font-size:.9rem}
-  .flotante{position:fixed;right:18px;bottom:18px;background:#25a244;color:#fff;text-decoration:none;
-    padding:14px 20px;border-radius:999px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:10}
+  /* QUIENES SOMOS */
+  .nosotros{background:var(--tinta);color:#fff;padding:64px 0}
+  .nosotros .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .nosotros h2{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:14px}
+  .nosotros p{color:#cfccd6;max-width:52ch}
+  .contacto{display:flex;flex-direction:column;gap:12px}
+  .contacto small{color:#cfccd6}
+  .btn-ws,.btn-ig{display:block;text-align:center;text-decoration:none;font-weight:700;padding:15px;border-radius:14px}
+  .btn-ws{background:#25d366;color:#0b2e17}
+  .btn-ig{border:1.5px solid #fff;color:#fff}
+
+  footer{text-align:center;padding:26px 20px;color:var(--suave);font-size:.88rem}
+  footer a{color:var(--suave);font-size:.8rem;text-decoration:none}
+  .flotante{position:fixed;right:16px;bottom:16px;background:#25d366;color:#0b2e17;text-decoration:none;
+    font-weight:700;padding:13px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2);z-index:10}
+
+  /* VENTANA DE PRENDA */
+  dialog{border:none;color:var(--tinta)}
+  dialog::backdrop{background:rgba(20,18,26,.55)}
+  #modal{width:min(880px,94vw);border-radius:26px;padding:0;overflow:hidden;margin:auto;max-height:92vh}
+  #modalCont{display:grid;grid-template-columns:1fr 1fr}
+  .mfoto img{width:100%;height:100%;object-fit:cover;display:block;min-height:320px}
+  .minfo{padding:30px 26px;position:relative;overflow:auto}
+  .minfo h2{font-size:1.9rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:4px 0 8px;padding-right:30px}
+  .pr.grande b{font-size:1.4rem}
+  .lbl{font-weight:700;font-size:.85rem;margin:20px 0 8px}
+  .tallas{display:flex;gap:8px;flex-wrap:wrap}
+  .talla{min-width:46px;padding:9px 14px;border:1.5px solid var(--linea);background:#fff;border-radius:12px;font-weight:600}
+  .talla.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+  .cant{display:inline-flex;align-items:center;gap:14px;border:1.5px solid var(--linea);border-radius:999px;padding:4px}
+  .cant button{width:34px;height:34px;border-radius:50%;border:none;background:#f0eeea;font-size:1.1rem;font-weight:700}
+  .cant span{min-width:20px;text-align:center;font-weight:700}
+  .principal{display:block;width:100%;margin-top:24px;background:var(--azul);color:#fff;border:none;border-radius:14px;padding:15px;font-weight:700;font-size:1rem}
+  .cerrar{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;border:none;background:#f0eeea;font-size:1rem}
+
+  /* CARRITO */
+  #carrito{width:min(420px,100vw);height:100dvh;max-height:100dvh;margin:0 0 0 auto;border-radius:26px 0 0 26px;padding:0}
+  #cartCont{display:flex;flex-direction:column;height:100%}
+  .chead{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 14px}
+  .chead h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+  .chead button{width:36px;height:36px;border-radius:50%;border:none;background:#f0eeea}
+  .clista{flex:1;overflow:auto;padding:0 22px}
+  .citem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--linea)}
+  .citem small{display:block;color:var(--suave)}
+  .cpie{padding:18px 22px 22px;border-top:1px solid var(--linea)}
+  .total{display:flex;justify-content:space-between;font-size:1.15rem}
+  .link{display:block;margin:12px auto 0;background:none;border:none;color:var(--suave);text-decoration:underline;font-size:.88rem}
+  .vacio{padding:30px 22px;color:var(--suave)}
+
+  @media (max-width:760px){
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .tile{min-height:130px}
+    .nosotros .wrap{grid-template-columns:1fr}
+    #modalCont{grid-template-columns:1fr}
+    .mfoto img{min-height:0;max-height:300px}
+    #modal{overflow:auto}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<header class="portada">
-  <small>Moda para toda la familia</small>
-  <h1>Lewin Boutiquie</h1>
-  <p>Ropa para niñas, niños, mujeres y hombres. Elige tu prenda y pídela por WhatsApp.</p>
-  <a class="btn-ver" href="#catalogo">Ver catálogo</a>
-</header>
+<header class="top"><div class="wrap">
+  <span class="logo">Lewin Boutiquie</span>
+  <button class="btn-carrito" id="btnCarrito">Carrito <span id="cnt">0</span></button>
+</div></header>
 
-<section class="barra" id="catalogo">
-  <input type="search" id="buscador" placeholder="Buscar prenda... (ej: vestido, camisa)">
+<section class="hero"><div class="wrap">
+  <h1>Toda la familia, bien vestida.</h1>
+  <p>Elige tus prendas, arma tu pedido y envíalo por WhatsApp.</p>
+  <div class="tiles" id="tiles"></div>
+</div></section>
+
+<section class="barra" id="catalogo"><div class="wrap">
+  <h2>Catálogo</h2>
+  <input type="search" id="buscador" placeholder="Buscar prenda, por ejemplo: vestido o camisa">
   <div class="filtros" id="filtros"></div>
-</section>
+</div></section>
 
-<main class="grid" id="grid"><p class="mensaje">Cargando prendas... ⏳</p></main>
+<div class="wrap"><main class="grid" id="grid"><p class="mensaje">Cargando prendas...</p></main></div>
+
+<section class="nosotros"><div class="wrap">
+  <div>
+    <h2>Ropa para todos, atención de persona a persona.</h2>
+    <p>Somos Lewin Boutiquie. Vestimos a niñas, niños, mujeres y hombres con prendas cómodas y con estilo. Escríbenos, cuéntanos qué buscas y te ayudamos a elegir tu talla.</p>
+  </div>
+  <div class="contacto">
+    <a class="btn-ws" id="btnWs" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <a class="btn-ig" id="btnIg" target="_blank" rel="noopener" style="display:none">Ver nuestro Instagram</a>
+    <small id="ubicacion"></small>
+  </div>
+</div></section>
 
 <footer>
-  © Lewin Boutiquie · Pedidos por WhatsApp<br>
-  <a href="admin.html" style="color:#8f857b;font-size:.8rem;text-decoration:none">Acceso dueños</a>
+  © Lewin Boutiquie<br>
+  <a href="admin.html">Acceso dueños</a>
 </footer>
-  
-<a class="flotante" id="flotante" target="_blank" rel="noopener">💬 Escríbenos</a>
+<a class="flotante" id="flotante" target="_blank" rel="noopener">WhatsApp</a>
+
+<dialog id="modal"><div id="modalCont"></div></dialog>
+<dialog id="carrito"><div id="cartCont"></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 /* ============ ZONA PARA EDITAR ============ */
-const WHATSAPP = "5804126378659";   // <-- CAMBIA por tu número (código país + número, sin + ni espacios)
+const WHATSAPP = "573001234567";   // <-- CAMBIA por tu número (código país + número, sin + ni espacios)
 const MONEDA = "$";
+const INSTAGRAM = "";              // Ejemplo: "https://instagram.com/lewinboutiquie" (déjalo vacío si aún no lo tienes)
+const UBICACION = "Envíos y entregas: escríbenos para coordinar.";
 
 /* ============ CONEXIÓN A SUPABASE (ya está lista) ============ */
 const SUPABASE_URL = "https://pqjbeimbptwsnclcnvzp.supabase.co";
@@ -86,107 +176,171 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 /* ============ DE AQUÍ PARA ABAJO NO HACE FALTA TOCAR NADA ============ */
 const ORDEN = ["Niña","Niño","Mujer","Hombre","Accesorios"];
 const EMOJIS = {"Niña":"👗","Niño":"👕","Mujer":"👚","Hombre":"👔","Accesorios":"👜"};
-const COLORES = {"Niña":"#fbd5e5","Niño":"#fde3b5","Mujer":"#e6d5f0","Hombre":"#cfe0ee","Accesorios":"#f0dcc2"};
+const COLORES = {"Niña":"#ffc9dd","Niño":"#ffe27a","Mujer":"#d9c8ff","Hombre":"#b9e4d0","Accesorios":"#ffd2b0"};
 
-let productos = [];
-let filtroActual = "Todos";
-let busqueda = "";
+let productos = [], filtro = "Todos", busqueda = "", sel = null;
+const $ = id => document.getElementById(id);
+const fmt = n => MONEDA + Number(n).toLocaleString("es-CO");
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const grid = document.getElementById("grid");
-const contFiltros = document.getElementById("filtros");
+/* ---------- Carrito (se recuerda en el navegador del cliente) ---------- */
+let carrito = [];
+try{ carrito = JSON.parse(localStorage.getItem("lewin_carrito") || "[]"); }catch(e){ carrito = []; }
+function guardarCarrito(){ try{ localStorage.setItem("lewin_carrito", JSON.stringify(carrito)); }catch(e){} }
+function contador(){ $("cnt").textContent = carrito.reduce((s,i) => s + i.cant, 0); }
 
-function esc(t){
-  return String(t == null ? "" : t).replace(/[&<>"']/g, c =>
-    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
+/* ---------- Utilidades de producto ---------- */
 function dibujo(cat){
-  const color = COLORES[cat] || "#eee6da";
-  const emoji = EMOJIS[cat] || "🛍️";
-  const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'>" +
-    "<rect width='400' height='500' fill='" + color + "'/>" +
-    "<text x='50%' y='52%' font-size='130' text-anchor='middle' dominant-baseline='middle'>" + emoji + "</text></svg>";
+  const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><rect width='400' height='500' fill='" +
+    (COLORES[cat] || "#eee6da") + "'/><text x='50%' y='52%' font-size='130' text-anchor='middle' dominant-baseline='middle'>" +
+    (EMOJIS[cat] || "🛍️") + "</text></svg>";
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
+const imagen = p => p.foto ? p.foto : dibujo(p.categoria);
+const esOferta = p => p.precio_antes && Number(p.precio_antes) > Number(p.precio);
+const descuento = p => Math.round((1 - p.precio / p.precio_antes) * 100);
+const listaTallas = p => (p.tallas || "Única").split(",").map(t => t.trim()).filter(Boolean);
+const precioHtml = p => `<b>${fmt(p.precio)}</b>${esOferta(p) ? `<s>${fmt(p.precio_antes)}</s>` : ""}`;
 
-function precioBonito(n){ return MONEDA + Number(n).toLocaleString("es-CO"); }
+/* ---------- Categorías, filtros y lista ---------- */
+function categorias(){
+  const hay = [...new Set(productos.map(p => p.categoria))];
+  return ORDEN.filter(c => hay.includes(c)).concat(hay.filter(c => !ORDEN.includes(c)));
+}
+
+function pintarTiles(){
+  const base = ["Niña","Niño","Mujer","Hombre"];
+  const extra = categorias().filter(c => !base.includes(c));
+  $("tiles").innerHTML = base.concat(extra).map(c => {
+    const n = productos.filter(p => p.categoria === c).length;
+    return `<button class="tile" data-cat="${esc(c)}" style="background:${COLORES[c] || "#eee6da"}">
+      <b>${esc(c)}</b><small>${n} ${n === 1 ? "prenda" : "prendas"}</small></button>`;
+  }).join("");
+}
 
 function crearFiltros(){
-  const existentes = [...new Set(productos.map(p => p.categoria))];
-  const cats = existentes.sort((a,b) => {
-    const ia = ORDEN.indexOf(a), ib = ORDEN.indexOf(b);
-    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
-  });
-  contFiltros.innerHTML = ["Todos"].concat(cats).map(c =>
-    `<button class="${c === filtroActual ? "activo" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`
-  ).join("");
+  $("filtros").innerHTML = ["Todos"].concat(categorias()).map(c =>
+    `<button class="chip ${c === filtro ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
 }
 
 function tarjeta(p){
-  const img = p.foto ? p.foto : dibujo(p.categoria);
-  const tallas = (p.tallas || "Única").split(",").map(t => t.trim()).filter(Boolean);
-  const opciones = tallas.map(t => `<option>${esc(t)}</option>`).join("");
-  return `
-    <article class="tarjeta">
-      <img src="${esc(img)}" alt="${esc(p.nombre)}" loading="lazy">
-      <div class="info">
-        <span class="etiqueta">${esc(p.categoria)}</span>
-        <h3>${esc(p.nombre)}</h3>
-        <span class="precio">${precioBonito(p.precio)}</span>
-        <select aria-label="Talla">${opciones}</select>
-        <button class="pedir" data-id="${p.id}">Pedir por WhatsApp</button>
-      </div>
-    </article>`;
+  return `<button class="card" data-id="${p.id}">
+    <div class="foto"><img src="${esc(imagen(p))}" alt="${esc(p.nombre)}" loading="lazy">
+      <div class="insig">${esOferta(p) ? `<span class="ins of">-${descuento(p)}%</span>` : ""}${p.nuevo ? `<span class="ins">Nuevo</span>` : ""}</div>
+    </div>
+    <div class="datos"><h3>${esc(p.nombre)}</h3><p class="cat">${esc(p.categoria)}</p><p class="pr">${precioHtml(p)}</p></div>
+  </button>`;
 }
 
 function mostrar(){
-  const lista = productos.filter(p =>
-    (filtroActual === "Todos" || p.categoria === filtroActual) &&
-    p.nombre.toLowerCase().includes(busqueda));
-  grid.innerHTML = lista.length
-    ? lista.map(tarjeta).join("")
-    : `<p class="mensaje">No encontramos prendas con esa búsqueda 🙈</p>`;
+  const lista = productos.filter(p => (filtro === "Todos" || p.categoria === filtro) && p.nombre.toLowerCase().includes(busqueda));
+  $("grid").innerHTML = lista.length ? lista.map(tarjeta).join("") : `<p class="mensaje">No encontramos prendas con esa búsqueda.</p>`;
 }
 
-async function cargar(){
-  const { data, error } = await db.from("productos")
-    .select("*").eq("activo", true).order("creado", { ascending: false });
-  if(error){
-    grid.innerHTML = `<p class="mensaje">No pudimos cargar el catálogo. Intenta de nuevo en un momento 🙏</p>`;
-    console.error(error);
+function elegirCategoria(c){
+  filtro = c; crearFiltros(); mostrar();
+  $("catalogo").scrollIntoView({ behavior: "smooth" });
+}
+$("tiles").addEventListener("click", e => { const b = e.target.closest("button"); if(b) elegirCategoria(b.dataset.cat); });
+$("filtros").addEventListener("click", e => { const b = e.target.closest("button"); if(b){ filtro = b.dataset.cat; crearFiltros(); mostrar(); } });
+$("buscador").addEventListener("input", e => { busqueda = e.target.value.trim().toLowerCase(); mostrar(); });
+
+/* ---------- Ventana de prenda ---------- */
+function pintarModal(){
+  const p = sel.p;
+  $("modalCont").innerHTML = `
+    <div class="mfoto"><img src="${esc(imagen(p))}" alt="${esc(p.nombre)}"></div>
+    <div class="minfo">
+      <button class="cerrar" data-x="cerrar" aria-label="Cerrar">✕</button>
+      <p class="cat">${esc(p.categoria)}</p>
+      <h2>${esc(p.nombre)}</h2>
+      <p class="pr grande">${precioHtml(p)}</p>
+      <p class="lbl">Talla</p>
+      <div class="tallas">${listaTallas(p).map(t => `<button class="talla ${t === sel.talla ? "on" : ""}" data-talla="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+      <p class="lbl">Cantidad</p>
+      <div class="cant"><button data-q="-1" aria-label="Menos">−</button><span>${sel.cant}</span><button data-q="1" aria-label="Más">+</button></div>
+      <button class="principal" data-x="agregar">Agregar al carrito · ${fmt(p.precio * sel.cant)}</button>
+    </div>`;
+}
+
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest(".card"); if(!b) return;
+  const p = productos.find(x => String(x.id) === b.dataset.id); if(!p) return;
+  sel = { p, talla: listaTallas(p)[0], cant: 1 };
+  pintarModal(); $("modal").showModal();
+});
+
+$("modalCont").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b || !sel) return;
+  if(b.dataset.talla){ sel.talla = b.dataset.talla; pintarModal(); }
+  else if(b.dataset.q){ sel.cant = Math.max(1, Math.min(20, sel.cant + Number(b.dataset.q))); pintarModal(); }
+  else if(b.dataset.x === "cerrar"){ $("modal").close(); }
+  else if(b.dataset.x === "agregar"){
+    const ya = carrito.find(i => String(i.id) === String(sel.p.id) && i.talla === sel.talla);
+    if(ya){ ya.cant += sel.cant; }
+    else{ carrito.push({ id: sel.p.id, nombre: sel.p.nombre, categoria: sel.p.categoria, precio: Number(sel.p.precio), talla: sel.talla, cant: sel.cant }); }
+    guardarCarrito(); contador(); $("modal").close(); abrirCarrito();
+  }
+});
+
+/* ---------- Carrito ---------- */
+function pintarCarrito(){
+  const total = carrito.reduce((s,i) => s + i.precio * i.cant, 0);
+  $("cartCont").innerHTML = `
+    <div class="chead"><h2>Tu pedido</h2><button data-c="cerrar" aria-label="Cerrar">✕</button></div>
+    ${carrito.length ? `
+      <div class="clista">${carrito.map((i,k) => `
+        <div class="citem">
+          <div><b>${esc(i.nombre)}</b><small>Talla ${esc(i.talla)} · ${fmt(i.precio)}</small></div>
+          <div class="cant"><button data-c="menos" data-k="${k}" aria-label="Menos">−</button><span>${i.cant}</span><button data-c="mas" data-k="${k}" aria-label="Más">+</button></div>
+        </div>`).join("")}</div>
+      <div class="cpie">
+        <p class="total"><span>Total</span><b>${fmt(total)}</b></p>
+        <button class="principal" data-c="enviar" style="margin-top:14px">Enviar pedido por WhatsApp</button>
+        <button class="link" data-c="vaciar">Vaciar carrito</button>
+      </div>` : `<p class="vacio">Tu carrito está vacío. Elige una prenda para empezar.</p>`}`;
+}
+function abrirCarrito(){ pintarCarrito(); if(!$("carrito").open) $("carrito").showModal(); }
+$("btnCarrito").addEventListener("click", abrirCarrito);
+
+$("cartCont").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const k = Number(b.dataset.k);
+  if(b.dataset.c === "cerrar"){ $("carrito").close(); return; }
+  if(b.dataset.c === "mas") carrito[k].cant = Math.min(20, carrito[k].cant + 1);
+  if(b.dataset.c === "menos"){ carrito[k].cant -= 1; if(carrito[k].cant <= 0) carrito.splice(k, 1); }
+  if(b.dataset.c === "vaciar") carrito = [];
+  if(b.dataset.c === "enviar"){
+    const total = carrito.reduce((s,i) => s + i.precio * i.cant, 0);
+    const lineas = carrito.map(i => `• ${i.cant} x ${i.nombre} (${i.categoria}), talla ${i.talla} — ${fmt(i.precio * i.cant)}`).join("\n");
+    const msg = `Hola Lewin Boutiquie 👋, quiero hacer este pedido:\n\n${lineas}\n\nTotal: ${fmt(total)}`;
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
     return;
   }
+  guardarCarrito(); contador(); pintarCarrito();
+});
+
+/* Cerrar al tocar fuera de la ventana */
+["modal","carrito"].forEach(id => $(id).addEventListener("click", e => { if(e.target === $(id)) $(id).close(); }));
+
+/* ---------- Contacto ---------- */
+const mensajeHola = encodeURIComponent("Hola Lewin Boutiquie 👋, quisiera más información.");
+$("btnWs").href = "https://wa.me/" + WHATSAPP + "?text=" + mensajeHola;
+$("flotante").href = "https://wa.me/" + WHATSAPP + "?text=" + mensajeHola;
+if(INSTAGRAM){ $("btnIg").href = INSTAGRAM; $("btnIg").style.display = "block"; }
+$("ubicacion").textContent = UBICACION;
+
+/* ---------- Cargar productos ---------- */
+async function cargar(){
+  const { data, error } = await db.from("productos").select("*").eq("activo", true).order("creado", { ascending: false });
+  if(error){
+    $("grid").innerHTML = `<p class="mensaje">No pudimos cargar el catálogo. Intenta de nuevo en un momento.</p>`;
+    console.error(error); return;
+  }
   productos = data;
-  crearFiltros();
-  mostrar();
+  pintarTiles(); crearFiltros(); mostrar(); contador();
 }
-
-contFiltros.addEventListener("click", e => {
-  const b = e.target.closest("button");
-  if(!b) return;
-  filtroActual = b.dataset.cat;
-  crearFiltros();
-  mostrar();
-});
-
-document.getElementById("buscador").addEventListener("input", e => {
-  busqueda = e.target.value.trim().toLowerCase();
-  mostrar();
-});
-
-grid.addEventListener("click", e => {
-  const b = e.target.closest(".pedir");
-  if(!b) return;
-  const p = productos.find(x => String(x.id) === b.dataset.id);
-  if(!p) return;
-  const talla = b.parentElement.querySelector("select").value;
-  const msg = `Hola Lewin Boutiquie 👋, quiero pedir: ${p.nombre} (${p.categoria}), talla ${talla}, precio ${precioBonito(p.precio)}.`;
-  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
-});
-
-document.getElementById("flotante").href =
-  "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola Lewin Boutiquie 👋, quisiera más información.");
-
 cargar();
 </script>
 </body>
